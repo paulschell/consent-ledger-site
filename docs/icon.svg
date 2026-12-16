@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Open ledger -->
+  <path d="M8 26 Q8 18 16 18 L56 18 Q64 18 64 26 Q64 18 72 18 L112 18 Q120 18 120 26 L120 100 Q120 106 114 106 L74 106 Q66 106 64 112 Q62 106 54 106 L14 106 Q8 106 8 100 Z" fill="#1f3a8f"/>
+  <path d="M16 26 L58 26 L58 98 L16 98 Z M70 26 L112 26 L112 98 L70 98 Z" fill="#ffffff"/>
+  <g fill="#1f3a8f">
+    <rect x="22" y="34" width="30" height="6" rx="3"/>
+    <rect x="22" y="48" width="30" height="6" rx="3"/>
+    <rect x="22" y="62" width="30" height="6" rx="3"/>
+    <rect x="22" y="76" width="30" height="6" rx="3"/>
+    <rect x="76" y="34" width="30" height="6" rx="3"/>
+    <rect x="76" y="48" width="30" height="6" rx="3"/>
+  </g>
+  <!-- Cookie with a bite -->
+  <path d="M60 46 A28 28 0 1 0 92 70 A8 8 0 0 1 84 60 A8 8 0 0 1 76 50 A8 8 0 0 1 72 44 A28 28 0 0 0 60 46 Z"
+        fill="#e8853d" stroke="#1b2a4a" stroke-width="4" stroke-linejoin="round"/>
+  <g fill="#1b2a4a">
+    <circle cx="54" cy="62" r="4.5"/>
+    <circle cx="70" cy="70" r="4"/>
+    <circle cx="52" cy="82" r="4"/>
+    <circle cx="66" cy="88" r="3.5"/>
+    <circle cx="78" cy="84" r="3"/>
+  </g>
+  <!-- Check mark -->
+  <path d="M74 96 L88 110 L120 74" fill="none" stroke="#ffffff" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 96 L88 110 L120 74" fill="none" stroke="#10a06a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

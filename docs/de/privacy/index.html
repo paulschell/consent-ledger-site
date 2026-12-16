@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Datenschutz – Consent Ledger</title>
+<meta name="description" content="Was die Erweiterung Consent Ledger speichert, liest und ändert und wofür sie jede Berechtigung braucht.">
+<link rel="canonical" href="https://paulschell.github.io/consent-ledger-site/de/privacy/">
+<link rel="alternate" hreflang="en" href="https://paulschell.github.io/consent-ledger-site/privacy/">
+<link rel="alternate" hreflang="de" href="https://paulschell.github.io/consent-ledger-site/de/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://paulschell.github.io/consent-ledger-site/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Datenschutz – Consent Ledger">
+<meta property="og:description" content="Was die Erweiterung Consent Ledger speichert, liest und ändert und wofür sie jede Berechtigung braucht.">
+<meta property="og:url" content="https://paulschell.github.io/consent-ledger-site/de/privacy/">
+<meta property="og:image" content="https://paulschell.github.io/consent-ledger-site/og-de.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="hero"><nav class="top" aria-label="Hauptnavigation"><a class="brand" href="../../de/"><img src="../../icon.svg" alt="" width="36" height="36">Consent Ledger</a><a class="lang" hreflang="en" lang="en" href="../../privacy/">English</a></nav></header>
+<main class="prose">
+<h1>Datenschutz</h1>
+<p>Consent Ledger führt einen Verlauf deiner Cookie-Einwilligungen. Diese Seite zeigt genau, was die Erweiterung speichert, wo sie es speichert und wofür sie jede Berechtigung braucht. Sie gilt für Version 0.2.0.</p>
+
+<h2>Kurz gesagt</h2>
+<ul>
+<li>Alle Daten bleiben in deinem Browser, im lokalen Speicher der Erweiterung (<code>browser.storage.local</code>).</li>
+<li>Die Erweiterung stellt <strong>keine Netzwerkanfragen</strong>: keine Telemetrie, keine Analyse, keine eigene Suche nach Updates, keine externen Fonts oder Skripte, keine von Seiten geladenen Favicons.</li>
+<li>Die besuchten Seiten, der Entwickler und Dritte bekommen keine Daten.</li>
+</ul>
+
+<h2>Was gespeichert wird</h2>
+<p>Für jede Seite (registrierbare Domain, z. B. <code>example.com</code>), auf der eine Einwilligung erkannt wurde:</p>
+<ul>
+<li>Domain sowie Schema und Host der Seite, auf der die Einwilligung zuletzt gesehen wurde, ohne Pfad (z. B. <code>https://www.example.com</code>)</li>
+<li>Consent-Plattform und Version (z. B. Cookiebot, IAB TCF v2)</li>
+<li>Die vier Kategorien mit erlaubt, abgelehnt oder unbekannt (z. B. Marketing: abgelehnt)</li>
+<li>Wahl insgesamt (z. B. Alles abgelehnt)</li>
+<li>Originale Kategorie-Kennungen der Plattform (z. B. <code>C0002: false</code>)</li>
+<li>Bei OneTrust: Namen der Kategorien, wie die Seite sie zeigt (z. B. <code>C0002: Performance</code>)</li>
+<li>Bei IAB TCF: der TC-String, die Zwecke und Anbieter mit Einwilligung, die CMP-ID</li>
+<li>Daten: zuerst und zuletzt gesehen, Datum der Einwilligung laut Plattform, lokales Zurücksetzen</li>
+<li>Nach einem lokalen Zurücksetzen: die Origins der Seite, deren Einträge im Local Storage schon gelöscht sind, höchstens 20, bis zur nächsten Erkennung oder 30 Tage lang</li>
+<li>Verlauf der Änderungen, höchstens 50 Einträge pro Seite</li>
+<li>Woher die Einwilligung gelesen wurde (z. B. Cookie <code>CookieConsent</code>)</li>
+<li>Ob die Einwilligung bei der Installation schon vorhanden war</li>
+<li>Ob die Erweiterung die Wahl mit „Immer ablehnen“ getroffen hat</li>
+</ul>
+<p>Einstellungen, ebenfalls im lokalen Speicher: „Nur beobachten“ oder „Immer ablehnen“, die mit „Hier nur beobachten“ ausgenommenen Seiten und für „Immer ablehnen“ pro Seite die Zahl der Fehlversuche, die Zeit des letzten Versuchs, die verwendete Funktion oder der Knopf und eine Pause (höchstens 500 Seiten).</p>
+<p><strong>Nicht gespeichert:</strong> Cookie-Werte, Consent-IDs und andere Kennungen der Plattformen (z. B. <code>consentId</code>, <code>consentUUID</code>, <code>stamp</code>, Didomi <code>user_id</code>, Borlabs <code>uid</code>), die einzelnen Seiten, die du aufrufst, Seiten ohne erkanntes Banner, Daten aus Formularen oder Anmeldungen.</p>
+<p>Der TC-String des IAB TCF wird unverändert gespeichert. Er enthält die Zwecke und Anbieter deiner Wahl und ihren Zeitpunkt, aber keine Kennung von dir.</p>
+
+<h2>Was die Erweiterung liest</h2>
+<p>Auf besuchten Seiten liest sie nur, was sie zum Erkennen der Einwilligung braucht: die Consent-Cookies der Seite, einige bekannte Einträge im Local Storage der Seite (z. B. <code>ucData</code>, <code>_sp_user_consent_…</code>, <code>didomi_token</code>, <code>__cmpconsentx…</code>) und die JavaScript-Schnittstelle der Consent-Plattform (z. B. <code>__tcfapi</code>). Die Erweiterung prüft die Rohdaten und reduziert sie auf die Felder oben.</p>
+
+<h2>Was die Erweiterung ändert</h2>
+<p>Nur, wenn du es willst:</p>
+<ul>
+<li><strong>Immer ablehnen</strong> (standardmäßig aus): Fragt eine Seite nach deiner Einwilligung und ist keine Wahl gespeichert, ruft die Erweiterung die Ablehn-Funktion der Plattform auf oder klickt im Banner auf „Alle ablehnen“ (nur innerhalb des Banners, nur Elemente, die auf der Seite bleiben). Eine Wahl, die die Seite schon kennt, ändert sie nie. Nur diese Änderung auf einer Seite geschieht ohne deinen Klick, und nur, wenn du sie eingeschaltet hast.</li>
+<li><strong>Einstellungen öffnen</strong> ruft den Dialog der Consent-Plattform auf der Seite auf oder klickt auf den Link der Seite zu ihren Datenschutz-Einstellungen (nur Links, die auf der Seite bleiben).</li>
+<li><strong>Zurücksetzen</strong> löscht Daten in deinem Browser. Stufe 1: die Consent-Cookies und Local-Storage-Einträge der Plattform (auf anderen Origins der Seite: beim nächsten Besuch dort). Stufe 2: die Cookies, die du auswählst, und die Local-Storage-Einträge der Plattform, wenn das Häkchen gesetzt bleibt. Stufe 3: alle Cookies, Local Storage, IndexedDB, Caches und Service Worker der Seite (Firefox: ohne Caches, die es für eine einzelne Seite nicht leeren kann). Die Seite wird dabei nicht kontaktiert. Stufe 3 kann dich abmelden.</li>
+<li><strong>Aus Liste entfernen</strong> und <strong>Alle gespeicherten Daten der Erweiterung löschen</strong> löschen die Einträge der Erweiterung. Die Cookies der Seiten bleiben.</li>
+</ul>
+
+<h2 id="permissions">Berechtigungen</h2>
+<dl>
+<dt><code>storage</code></dt><dd>Speichert den Verlauf deiner Einwilligungen im lokalen Speicher der Erweiterung.</dd>
+<dt><code>cookies</code></dt><dd>Liest die Consent-Cookies einer Seite und löscht Cookies beim Zurücksetzen. Übernimmt auch Einwilligungen, die bei der Installation schon vorhanden sind.</dd>
+<dt><code>scripting</code></dt><dd>Liest die Consent-Einträge im Local Storage einer Seite und die Schnittstelle der Consent-Plattform; öffnet den Dialog der Plattform; ruft bei „Immer ablehnen“ die Ablehn-Funktion auf oder klickt den Knopf im Banner; löscht Einträge beim Zurücksetzen.</dd>
+<dt><code>browsingData</code></dt><dd>Stufe 3 beim Zurücksetzen: löscht alle Daten einer Seite.</dd>
+<dt>Zugriff auf alle Seiten (<code>&lt;all_urls&gt;</code>)</dt><dd>Cookie-Banner kann es auf jeder Seite geben. Ohne diesen Zugriff könnte die Erweiterung keine Einwilligungen lesen, die aktuelle Seite nicht im Popup zeigen und keine Seite zurücksetzen.</dd>
+</dl>
+<p>Die Erweiterung verlangt weder <code>tabs</code> noch <code>history</code>, <code>webRequest</code> oder eine Berechtigung für Netzwerkzugriffe.</p>
+
+<h2>Deine Daten löschen</h2>
+<ul>
+<li>Auf der Seite „Einwilligungen“ unter Einstellungen: „Alle gespeicherten Daten der Erweiterung löschen“.</li>
+<li>Oder entferne die Erweiterung. Der Browser löscht dann auch ihren Speicher.</li>
+<li>„Als JSON exportieren“ speichert eine Kopie deiner Einträge als Datei auf deinem Gerät.</li>
+</ul>
+
+<h2>Diese Website</h2>
+<p>Diese Website setzt keine Cookies, speichert nichts in deinem Browser und lädt nichts von anderen Servern. Die Demo läuft nur in deinem Browser. Die Seite liegt bei GitHub Pages. GitHub protokolliert aus Sicherheitsgründen die IP-Adressen der Besucher, siehe die <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a> (englisch).</p>
+
+<h2>Fragen</h2>
+<p>Schreib an <a href="mailto:kontakt@paulschell.com">kontakt@paulschell.com</a> oder <a href="https://github.com/paulschell/consent-ledger-site/issues">eröffne ein Issue</a>. Issues sind öffentlich.</p></main>
+<footer class="foot"><span>Consent Ledger</span>
+<a href="../../de/privacy/">Datenschutz</a>
+<a href="https://github.com/paulschell/consent-ledger-site/issues">Problem melden</a>
+<a href="mailto:kontakt@paulschell.com">Kontakt</a></footer>
+</body>
+</html>

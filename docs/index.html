@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Consent Ledger: your cookie consent history</title>
+<meta name="description" content="Browser extension that lists your cookie consents like the browser history. See, search and reset them. Everything stays on your device.">
+<link rel="canonical" href="https://paulschell.github.io/consent-ledger-site/">
+<link rel="alternate" hreflang="en" href="https://paulschell.github.io/consent-ledger-site/">
+<link rel="alternate" hreflang="de" href="https://paulschell.github.io/consent-ledger-site/de/">
+<link rel="alternate" hreflang="x-default" href="https://paulschell.github.io/consent-ledger-site/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Consent Ledger: your cookie consent history">
+<meta property="og:description" content="Browser extension that lists your cookie consents like the browser history. See, search and reset them. Everything stays on your device.">
+<meta property="og:url" content="https://paulschell.github.io/consent-ledger-site/">
+<meta property="og:image" content="https://paulschell.github.io/consent-ledger-site/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./demo.css">
+<script type="module" src="./demo.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hero">
+<nav class="top" aria-label="Main">
+<a class="brand" href="./"><img src="./icon.svg" alt="" width="36" height="36">Consent Ledger</a>
+<a href="#demo">Try it</a>
+<a href="#trust">Can I trust it?</a>
+<a href="./privacy/">Privacy</a>
+<a class="lang" hreflang="de" lang="de" href="./de/">Deutsch</a>
+</nav>
+<div class="intro">
+<h1>Which cookies did you agree to?</h1>
+<div>
+<p>Your browser remembers the pages you visit, but not the consents you give. Consent Ledger is a browser extension that keeps that list: see it, search it, reset it. Everything stays on your device.</p>
+<div class="buttons"><a class="cta" href="https://addons.mozilla.org/firefox/addon/consent-ledger/">Add to Firefox</a><span class="soon">Free. Chrome version in preparation.</span></div>
+</div>
+</div>
+<div class="book" role="img" aria-label="An open ledger that lists sites with the date and the cookie choice, with a bitten cookie on top">
+<div class="leaf"><table><thead><tr><th>Date</th><th>Site</th><th>Choice</th></tr></thead><tbody><tr><td>3 Nov</td><td class="">rezepte.example</td><td class="part">Partial</td></tr><tr><td>5 Nov</td><td class="">schuhladen.example</td><td class="yes">✓ Allowed</td></tr><tr><td>5 Nov</td><td class="">wetter.example</td><td class="no">✗ Rejected</td></tr><tr><td>9 Nov</td><td class="">tageblatt.example</td><td class="yes">✓ Allowed</td></tr><tr><td>14 Nov</td><td class="">musik.example</td><td class="no">✗ Rejected</td></tr></tbody></table></div>
+<div class="leaf"><table><thead><tr><th>Date</th><th>Site</th><th>Choice</th></tr></thead><tbody><tr><td>17 Nov</td><td class="">gartenblatt.example</td><td class="no">✗ Rejected</td></tr><tr><td>21 Nov</td><td class="gone">reisen.example</td><td class="part">Reset</td></tr><tr><td>22 Nov</td><td class="">reisen.example</td><td class="no">✗ Rejected</td></tr><tr><td></td><td class=""></td><td class=""></td></tr><tr><td></td><td class=""></td><td class=""></td></tr></tbody></table></div>
+<svg class="cookie" viewBox="26 38 100 80" aria-hidden="true"><path d="M60 46A28 28 0 1 0 92 70 8 8 0 0 1 84 60 8 8 0 0 1 76 50 8 8 0 0 1 72 44 28 28 0 0 0 60 46Z" fill="#e8853d" stroke="#1b2a4a" stroke-width="3" stroke-linejoin="round"/><path d="M37 80a26 26 0 0 0 48 8 30 30 0 0 1-48-8Z" fill="#c9672a"/><g fill="#1b2a4a"><circle cx="54" cy="62" r="4.5"/><circle cx="70" cy="70" r="4"/><circle cx="52" cy="82" r="4"/><circle cx="66" cy="88" r="3.5"/></g><path d="M78 96 90 108 118 76" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M78 96 90 108 118 76" fill="none" stroke="#10a06a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</div>
+</header>
+
+<main id="main">
+<section class="band" id="demo">
+<div class="demo-head"><h2>Try it on a made-up site</h2>
+<p>The window below is a small copy of the extension. Answer the banner and follow your choice into the list and back.</p></div>
+<ol class="steps">
+<li>Answer the cookie banner.</li>
+<li>Click the ledger icon at the top right.</li>
+<li>Choose “Show all consents”.</li>
+<li>Reset gartenblatt.example.</li>
+<li>Go back to the first tab: the banner asks again.</li>
+</ol>
+<div class="win" id="win" data-icon="./icon.svg"><noscript><img src="./consents.png" alt="The Consents page of the extension: consents grouped by day, with filters"></noscript></div>
+<div class="note"><p>All sites and entries in the demo are made up. Nothing is stored or sent. Tip: choose “Always reject” in the list, reset the site and visit it again.</p><button type="button" id="restart" class="linkbtn">Start again</button></div>
+<p id="live" class="sr" role="status"></p>
+</section>
+
+<section class="band reset-band">
+<h2>Reset as much as you want</h2>
+<p class="lead">A reset deletes data in your browser only. The site is not informed. Its banner asks again on your next visit, and you can choose differently.</p>
+<div class="rows">
+<div><h3>Only the consent</h3><p>Deletes what the consent platform stored.</p><p class="out ok">You stay logged in</p></div>
+<div><h3>Chosen cookies</h3><p>Lists all cookies of the site with a guessed category. You tick what has to go.</p><p class="out">Depends on your selection</p></div>
+<div><h3>All data of the site</h3><p>Cookies, stored entries, databases and service workers. In Chrome also caches; Firefox cannot clear them for a single site.</p><p class="out warn">You are logged out</p></div>
+</div>
+</section>
+
+<section class="band auto">
+<h2>Tired of clicking “Reject all”?</h2>
+<div><p>By default the extension only observes. If you switch on “Always reject”, it rejects all optional categories when a site asks, and marks the entry as “Rejected automatically”.</p>
+<p>It never changes a choice the site already knows. You can exclude single sites. It does not work everywhere: after three failed attempts it pauses on that site.</p></div>
+</section>
+
+<section class="band" id="trust">
+<h2>Can I trust it?</h2>
+<p class="lead">The extension needs access to all sites, because a cookie banner can be on any of them. So you should know exactly what it does with that access.</p>
+<div class="trust">
+<div><h3>What it does</h3><ul><li>Stores the site, the date, the consent platform and your choice per category.</li><li>Keeps a history of changes per site.</li><li>Imports consents that were already stored as cookies when you installed it.</li><li>Exports your list as JSON if you want it.</li></ul></div>
+<div><h3>What it does not do</h3><ul><li>It makes no network requests: no telemetry, no account, no server.</li><li>It stores no cookie values, no consent IDs and not which pages you open on a site.</li><li>It does not tell a site that you reset your choice.</li><li>It does not block cookies or trackers.</li></ul></div>
+<div><h3>What it cannot see</h3><ul><li>Banners of platforms it does not know, for example self-made ones.</li><li>Whether a site really respects your choice.</li><li>Consents from before the installation that are not stored as cookies. They appear on your next visit.</li></ul></div>
+</div>
+<div class="facts">
+<div><h3>Recognized platforms</h3><p>Cookiebot, OneTrust, Usercentrics, Sourcepoint, Didomi, consentmanager, Borlabs Cookie and banners that use the IAB TCF.</p></div>
+<div><h3>Still a prototype</h3><p>Version 0.2.0 is an early version, and its source code is not public yet. We plan to publish it when the project is more mature. <a href="./privacy/#permissions">Why it needs each permission</a></p></div>
+</div>
+</section>
+
+<section class="band get">
+<h2>Start your list</h2>
+<div><p>Install the extension and browse as usual. The list fills as you answer banners. Requires Firefox 140 or newer.</p>
+<div class="buttons"><a class="cta" href="https://addons.mozilla.org/firefox/addon/consent-ledger/">Add to Firefox</a><span class="soon">Chrome version in preparation.</span></div></div>
+</section>
+</main>
+<footer class="foot"><span>Consent Ledger</span>
+<a href="./privacy/">Privacy</a>
+<a href="https://github.com/paulschell/consent-ledger-site/issues">Report a problem</a>
+<a href="mailto:kontakt@paulschell.com">Contact</a></footer>
+</body>
+</html>

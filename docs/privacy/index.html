@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Privacy – Consent Ledger</title>
+<meta name="description" content="What the Consent Ledger extension stores, reads and changes, and why it needs each permission.">
+<link rel="canonical" href="https://paulschell.github.io/consent-ledger-site/privacy/">
+<link rel="alternate" hreflang="en" href="https://paulschell.github.io/consent-ledger-site/privacy/">
+<link rel="alternate" hreflang="de" href="https://paulschell.github.io/consent-ledger-site/de/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://paulschell.github.io/consent-ledger-site/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privacy – Consent Ledger">
+<meta property="og:description" content="What the Consent Ledger extension stores, reads and changes, and why it needs each permission.">
+<meta property="og:url" content="https://paulschell.github.io/consent-ledger-site/privacy/">
+<meta property="og:image" content="https://paulschell.github.io/consent-ledger-site/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="hero"><nav class="top" aria-label="Main"><a class="brand" href="../"><img src="../icon.svg" alt="" width="36" height="36">Consent Ledger</a><a class="lang" hreflang="de" lang="de" href="../de/privacy/">Deutsch</a></nav></header>
+<main class="prose">
+<h1>Privacy</h1>
+<p>Consent Ledger keeps a history of your cookie consents. This page lists exactly what the extension stores, where, and why it needs each permission. It applies to version 0.2.0.</p>
+
+<h2>In short</h2>
+<ul>
+<li>All data stays in your browser, in the extension's local storage (<code>browser.storage.local</code>).</li>
+<li>The extension makes <strong>no network requests</strong>: no telemetry, no analytics, no update checks of its own, no external fonts or scripts, no favicons fetched from sites.</li>
+<li>Nothing is shared with the sites you visit, with the developer or with anyone else.</li>
+</ul>
+
+<h2>What is stored</h2>
+<p>For each site (registrable domain, e.g. <code>example.com</code>) where a consent was detected:</p>
+<ul>
+<li>Domain, and the scheme and host of the page where the consent was last seen, no path (e.g. <code>https://www.example.com</code>)</li>
+<li>Consent platform and version (e.g. Cookiebot, IAB TCF v2)</li>
+<li>The four categories with granted, denied or unknown (e.g. Marketing: denied)</li>
+<li>Overall choice (e.g. Everything rejected)</li>
+<li>Original category labels of the platform (e.g. <code>C0002: false</code>)</li>
+<li>Names of the platform's own categories, as the page shows them, for OneTrust (e.g. <code>C0002: Performance</code>)</li>
+<li>For IAB TCF: the TC string, the purposes and vendors with consent, the CMP ID</li>
+<li>Dates: first and last seen, the consent date of the platform, a local reset</li>
+<li>After a local reset: the origins of the site whose local storage entries were already deleted, up to 20, until the next detection or 30 days</li>
+<li>History of changes, up to 50 entries per site</li>
+<li>Where the consent was read from (e.g. cookie <code>CookieConsent</code>)</li>
+<li>Whether the consent was already there when the extension was installed</li>
+<li>Whether the extension made the choice with “Always reject”</li>
+</ul>
+<p>Settings, also in local storage: “Only observe” or “Always reject”, the sites excluded with “Only observe here”, and for “Always reject” per site the number of failed attempts, the time of the last attempt, the function or button used and a pause (up to 500 sites).</p>
+<p><strong>Not stored:</strong> cookie values, consent IDs and other identifiers that platforms keep (e.g. <code>consentId</code>, <code>consentUUID</code>, <code>stamp</code>, Didomi <code>user_id</code>, Borlabs <code>uid</code>), the pages you visit, sites without a recognized banner, any data of forms or logins.</p>
+<p>The TC string of the IAB TCF is stored as is. It encodes the purposes and vendors of your choice and the time of the choice, but no ID of you.</p>
+
+<h2>What the extension reads</h2>
+<p>On sites you visit, it reads only what is needed to detect the consent: the consent cookies of the site, a few known entries in the site's local storage (e.g. <code>ucData</code>, <code>_sp_user_consent_…</code>, <code>didomi_token</code>, <code>__cmpconsentx…</code>) and the consent platform's JavaScript interface (e.g. <code>__tcfapi</code>). The raw data is checked in the extension and reduced to the fields above.</p>
+
+<h2>What the extension changes</h2>
+<p>Only when you ask for it:</p>
+<ul>
+<li><strong>Always reject</strong> (off by default): when a site asks for your consent and no choice is stored, the extension calls the platform's reject function or clicks the “reject all” button of its banner (only inside the banner, only elements that stay on the page). It never changes a choice the site already knows. This is the only change on a page that happens without a click of yours, and only after you switched it on.</li>
+<li><strong>Open settings</strong> calls the consent platform's dialog on the page, or clicks the site's own link for its privacy settings (only links that stay on the page).</li>
+<li><strong>Reset</strong> deletes data in your browser. Level 1: the consent cookies and local storage entries of the platform (on other origins of the site: on their next visit). Level 2: the cookies you choose and, if the box stays checked, the platform's local storage entries. Level 3: all cookies, local storage, IndexedDB, caches and service workers of the site (Firefox: without caches, which it cannot clear for a single site). It does not contact the site. Level 3 may log you out.</li>
+<li><strong>Remove from list</strong> and <strong>Delete all data stored by the extension</strong> delete the extension's own records; the cookies on the sites stay.</li>
+</ul>
+
+<h2 id="permissions">Permissions</h2>
+<dl>
+<dt><code>storage</code></dt><dd>Keeps your consent history in the extension's local storage.</dd>
+<dt><code>cookies</code></dt><dd>Reads the consent cookies of a site; deletes cookies when you reset. Also imports consents that exist at installation.</dd>
+<dt><code>scripting</code></dt><dd>Reads the consent entries in a site's local storage and the consent platform's interface; opens the platform's dialog; with “Always reject”, calls the platform's reject function or clicks its banner button; deletes entries when you reset.</dd>
+<dt><code>browsingData</code></dt><dd>Level 3 of the reset: deletes all data of one site.</dd>
+<dt>Host access to all sites (<code>&lt;all_urls&gt;</code>)</dt><dd>Consent banners can be on any site. Without this access, the extension could not read consents, show the current site in the popup or reset a site.</dd>
+</dl>
+<p>The extension does not request <code>tabs</code>, <code>history</code>, <code>webRequest</code> or any permission to access the network.</p>
+
+<h2>Deleting your data</h2>
+<ul>
+<li>On the Consents page, under Settings: “Delete all data stored by the extension”.</li>
+<li>Or remove the extension; the browser deletes its storage with it.</li>
+<li>“Export as JSON” saves a copy of your records as a file on your device.</li>
+</ul>
+
+<h2>This website</h2>
+<p>This website sets no cookies, stores nothing in your browser and loads nothing from other servers. The demo runs only in your browser. GitHub Pages hosts the site; GitHub logs the IP addresses of visitors for security purposes, see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
+
+<h2>Questions</h2>
+<p>Write to <a href="mailto:kontakt@paulschell.com">kontakt@paulschell.com</a> or <a href="https://github.com/paulschell/consent-ledger-site/issues">open an issue</a>. Issues are public.</p></main>
+<footer class="foot"><span>Consent Ledger</span>
+<a href="../privacy/">Privacy</a>
+<a href="https://github.com/paulschell/consent-ledger-site/issues">Report a problem</a>
+<a href="mailto:kontakt@paulschell.com">Contact</a></footer>
+</body>
+</html>
